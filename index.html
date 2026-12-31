@@ -1,59 +1,70 @@
-<style>
-    body {
-        margin: 0;
-        font-family: Arial, sans-serif;
-        background: #071426;
-        color: white;
-        text-align: center;
-    }
+<div class="space">
+    <div class="orbit" id="orbit"></div>
+    <div class="earth">🌍</div>
+    <div class="satellite" id="satellite"></div>
+</div>
 
-    header {
-        padding: 60px 20px;
-    }
+<p>Satellite Orbit Height</p>
+<h2 id="heightLabel">400 km</h2>
 
-    h1 {
-        font-size: 42px;
-        color: #66d9ff;
-    }
+<input
+    type="range"
+    id="heightSlider"
+    min="200"
+    max="35786"
+    step="100"
+    value="400"
+>
 
-    p {
-        color: #c5d5e5;
-        font-size: 18px;
-    }
+<div style="display:flex;justify-content:space-between">
+    <small>200 km</small>
+    <small>35,786 km</small>
+</div>
 
-    .planet {
-        font-size: 100px;
-        margin: 30px;
-    }
+<div class="stats">
+    <div class="stat">
+        Orbital Speed
+        <strong id="speed">--</strong>
+        <small>km/s</small>
+    </div>
 
-    .content {
-        background: #10243c;
-        margin: 20px auto;
-        padding: 30px;
-        max-width: 650px;
-        border-radius: 15px;
-    }
-</style>
+    <div class="stat">
+        Orbital Period
+        <strong id="period">--</strong>
+        <small>hours</small>
+    </div>
 
-<header>
-    <h1>Satellite in Motion</h1>
+    <div class="stat">
+        Distance from Earth's Centre
+        <strong id="radius">--</strong>
+        <small>km</small>
+    </div>
 
-    <p>
-        How Orbit Height Affects Satellite Speed
-    </p>
+    <div class="stat">
+        Gravitational Acceleration
+        <strong id="gravity">--</strong>
+        <small>m/s²</small>
+    </div>
+</div>
 
-    <div class="planet">🌍</div>
-</header>
+<p class="note" id="observation"></p>
 
-<section class="content">
-    <h2>Explore Satellite Orbits</h2>
+<button id="pauseButton">Pause Animation</button>
 
-    <p>
-        Discover how changing the height of a satellite's
-        orbit affects its orbital speed.
-    </p>
+<p>Orbital speed is calculated using:</p>
 
-    <p>
-        Higher orbit height = Lower orbital speed
-    </p>
-</section>
+<div class="formula">
+    v = √(GM / r)
+</div>
+
+<p>
+    G = Gravitational constant<br>
+    M = Mass of Earth<br>
+    r = Earth's radius + orbit height
+</p>
+
+<p class="note">
+    The simulation assumes a circular orbit and a constant
+    Earth mass. The orbit drawing is illustrative and not
+    to physical scale.
+</p>
