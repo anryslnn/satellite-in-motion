@@ -1,77 +1,107 @@
-<section class="panel">
-        <h2>🌍 Satellite Orbit Simulation</h2>
+<div class="space">
+    <div class="orbit" id="orbit"></div>
+    <div class="earth">🌍</div>
 
-        <div class="space">
-            <div class="orbit" id="orbit"></div>
-            <div class="earth">🌍</div>
-            <div class="satellite-path" id="satellitePath">
-                <div class="satellite">🛰️</div>
-            </div>
-        </div>
-
-        <p class="explanation">
-            Change the orbit height using the slider and observe
-            how the satellite moves around Earth.
-        </p>
-
-        <button id="pauseButton" onclick="toggleAnimation()">
-            Pause Animation
-        </button>
-    </section>
-
-    <section class="panel">
-        <h2>⚙️ Simulation Controls</h2>
-
-        <label for="heightSlider">Orbit Height</label>
-        <div class="value">
-            <span id="heightValue">400</span> km
-        </div>
-
-        <input
-            class="slider"
-            id="heightSlider"
-            type="range"
-            min="200"
-            max="35786"
-            step="100"
-            value="400"
-        >
-
-        <div class="stats">
-            <div class="stat">
-                <small>Orbital Speed</small>
-                <strong id="speed">--</strong>
-            </div>
-
-            <div class="stat">
-                <small>Orbital Period</small>
-                <strong id="period">--</strong>
-            </div>
-
-            <div class="stat">
-                <small>Orbit Radius</small>
-                <strong id="radius">--</strong>
-            </div>
-
-            <div class="stat">
-                <small>Gravitational Acceleration</small>
-                <strong id="gravity">--</strong>
-            </div>
-        </div>
-    </section>
+    <div class="satellite-path" id="satellitePath">
+        <div class="satellite">🛰️</div>
+    </div>
 </div>
 
-<section class="panel" style="margin-top:22px">
-    <h2>📘 What Can We Learn?</h2>
-    <p class="explanation">
-        When orbit height increases, the satellite moves farther
-        away from Earth's centre. Its orbital speed decreases,
-        while its orbital period increases. This happens because
-        Earth's gravitational force becomes weaker at greater distances.
-    </p>
-    <p class="explanation">
-        Note: The animation speed is adjusted for visual demonstration.
-        The calculated orbital speed and period are based on
-        circular orbit physics.
-    </p>
-</section>
+<p class="explanation">
+    Observe the satellite moving around Earth.
+    Change the orbit height to see how the orbit changes.
+</p>
+
+<button id="pauseButton" onclick="toggleAnimation()">
+    Pause Animation
+</button>
+
+<label for="heightSlider">Orbit Height</label>
+<div class="value">
+    <span id="heightValue">400</span> km
+</div>
+
+<input
+    class="slider"
+    id="heightSlider"
+    type="range"
+    min="200"
+    max="35786"
+    step="100"
+    value="400"
+>
+
+<div class="stats">
+    <div class="stat">
+        <small>Orbital Speed</small>
+        <strong id="speed">--</strong>
+    </div>
+
+    <div class="stat">
+        <small>Orbital Period</small>
+        <strong id="period">--</strong>
+    </div>
+
+    <div class="stat">
+        <small>Orbit Radius</small>
+        <strong id="radius">--</strong>
+    </div>
+
+    <div class="stat">
+        <small>Gravitational Acceleration</small>
+        <strong id="gravity">--</strong>
+    </div>
+</div>
+<footer style="text-align:center;color:#8299bd;padding:20px">
+    Physics Project | Satellite in Motion
+</footer>
+
+<script>
+const G = 6.67430e-20;
+const M = 5.9722e24;
+const earthRadius = 6371;
+
+const slider = document.getElementById("heightSlider");
+const satellitePath = document.getElementById("satellitePath");
+const orbit = document.getElementById("orbit");
+const pauseButton = document.getElementById("pauseButton");
+
+let paused = false;
+
+function updateSimulation() {
+    const height = Number(slider.value);
+    const r = earthRadius + height;
+
+    const speed = Math.sqrt(G * M / r);
+    const period = (2 * Math.PI * r / speed) / 60;
+    const gravity = (G * M / (r * r)) * 1000;
+
+    document.getElementById("heightValue").textContent = height.toLocaleString();
+    document.getElementById("speed").textContent = speed.toFixed(2) + " km/s";
+    document.getElementById("period").textContent = period.toFixed(1) + " min";
+    document.getElementById("radius").textContent = r.toLocaleString() + " km";
+    document.getElementById("gravity").textContent = gravity.toFixed(2) + " m/s²";
+
+    const size = 48 + 30 * Math.sqrt(height / 35786);
+
+    orbit.style.width = size + "%";
+    orbit.style.height = size + "%";
+    satellitePath.style.width = size + "%";
+    satellitePath.style.height = size + "%";
+
+    const duration = 8 * Math.pow(r / (earthRadius + 400), 1.5);
+    satellitePath.style.animationDuration = duration + "s";
+}
+
+function toggleAnimation() {
+    paused = !paused;
+    satellitePath.style.animationPlayState = paused ? "paused" : "running";
+    pauseButton.textContent = paused ? "Resume Animation" : "Pause Animation";
+}
+
+slider.addEventListener("input", updateSimulation);
+updateSimulation();
+</script>
+
+</body>
+</html>
