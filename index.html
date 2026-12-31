@@ -1,64 +1,77 @@
-<h2>Explore Satellite Orbits 🌍</h2>
-<p>Observe how a satellite moves around Earth.</p>
+<section class="panel">
+        <h2>🌍 Satellite Orbit Simulation</h2>
 
-<div class="space">
-    <div class="orbit" id="orbit"></div>
-    <div class="earth">🌍</div>
-    <div class="satellite" id="satellite"></div>
+        <div class="space">
+            <div class="orbit" id="orbit"></div>
+            <div class="earth">🌍</div>
+            <div class="satellite-path" id="satellitePath">
+                <div class="satellite">🛰️</div>
+            </div>
+        </div>
+
+        <p class="explanation">
+            Change the orbit height using the slider and observe
+            how the satellite moves around Earth.
+        </p>
+
+        <button id="pauseButton" onclick="toggleAnimation()">
+            Pause Animation
+        </button>
+    </section>
+
+    <section class="panel">
+        <h2>⚙️ Simulation Controls</h2>
+
+        <label for="heightSlider">Orbit Height</label>
+        <div class="value">
+            <span id="heightValue">400</span> km
+        </div>
+
+        <input
+            class="slider"
+            id="heightSlider"
+            type="range"
+            min="200"
+            max="35786"
+            step="100"
+            value="400"
+        >
+
+        <div class="stats">
+            <div class="stat">
+                <small>Orbital Speed</small>
+                <strong id="speed">--</strong>
+            </div>
+
+            <div class="stat">
+                <small>Orbital Period</small>
+                <strong id="period">--</strong>
+            </div>
+
+            <div class="stat">
+                <small>Orbit Radius</small>
+                <strong id="radius">--</strong>
+            </div>
+
+            <div class="stat">
+                <small>Gravitational Acceleration</small>
+                <strong id="gravity">--</strong>
+            </div>
+        </div>
+    </section>
 </div>
 
-<h3>Satellite Orbit Height</h3>
-<h2 id="heightLabel">400 km</h2>
-
-<input type="range" id="heightSlider"
-    min="200" max="35786" step="100" value="400">
-
-<div style="display:flex;justify-content:space-between">
-    <small>200 km</small>
-    <small>35,786 km</small>
-</div>
-
-<div class="stats">
-    <div class="stat">
-        Orbital Speed
-        <strong id="speed">--</strong>
-        <small>km/s</small>
-    </div>
-
-    <div class="stat">
-        Orbital Period
-        <strong id="period">--</strong>
-        <small>hours</small>
-    </div>
-
-    <div class="stat">
-        Orbit Radius
-        <strong id="radius">--</strong>
-        <small>km from Earth's centre</small>
-    </div>
-
-    <div class="stat">
-        Gravitational Acceleration
-        <strong id="gravity">--</strong>
-        <small>m/s²</small>
-    </div>
-</div>
-
-<p id="observation" class="note"></p>
-
-<button onclick="toggleAnimation()" id="pauseButton">
-    Pause Animation
-</button>
-
-<div class="formula">v = √(GM/r)</div>
-
-<p>
-    G = Gravitational constant<br>
-    M = Mass of Earth<br>
-    r = Earth's radius + orbit height
-</p>
-
-<p class="note">
-    This simulation assumes a circular orbit.
-    The visual orbit is illustrative and not to scale.
-</p>
+<section class="panel" style="margin-top:22px">
+    <h2>📘 What Can We Learn?</h2>
+    <p class="explanation">
+        When orbit height increases, the satellite moves farther
+        away from Earth's centre. Its orbital speed decreases,
+        while its orbital period increases. This happens because
+        Earth's gravitational force becomes weaker at greater distances.
+    </p>
+    <p class="explanation">
+        Note: The animation speed is adjusted for visual demonstration.
+        The calculated orbital speed and period are based on
+        circular orbit physics.
+    </p>
+</section>
