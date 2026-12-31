@@ -1,20 +1,17 @@
+<h2>Explore Satellite Orbits 🌍</h2>
+<p>Observe how a satellite moves around Earth.</p>
+
 <div class="space">
     <div class="orbit" id="orbit"></div>
     <div class="earth">🌍</div>
     <div class="satellite" id="satellite"></div>
 </div>
 
-<p>Satellite Orbit Height</p>
+<h3>Satellite Orbit Height</h3>
 <h2 id="heightLabel">400 km</h2>
 
-<input
-    type="range"
-    id="heightSlider"
-    min="200"
-    max="35786"
-    step="100"
-    value="400"
->
+<input type="range" id="heightSlider"
+    min="200" max="35786" step="100" value="400">
 
 <div style="display:flex;justify-content:space-between">
     <small>200 km</small>
@@ -35,9 +32,9 @@
     </div>
 
     <div class="stat">
-        Distance from Earth's Centre
+        Orbit Radius
         <strong id="radius">--</strong>
-        <small>km</small>
+        <small>km from Earth's centre</small>
     </div>
 
     <div class="stat">
@@ -47,15 +44,13 @@
     </div>
 </div>
 
-<p class="note" id="observation"></p>
+<p id="observation" class="note"></p>
 
-<button id="pauseButton">Pause Animation</button>
+<button onclick="toggleAnimation()" id="pauseButton">
+    Pause Animation
+</button>
 
-<p>Orbital speed is calculated using:</p>
-
-<div class="formula">
-    v = √(GM / r)
-</div>
+<div class="formula">v = √(GM/r)</div>
 
 <p>
     G = Gravitational constant<br>
@@ -64,7 +59,6 @@
 </p>
 
 <p class="note">
-    The simulation assumes a circular orbit and a constant
-    Earth mass. The orbit drawing is illustrative and not
-    to physical scale.
+    This simulation assumes a circular orbit.
+    The visual orbit is illustrative and not to scale.
 </p>
